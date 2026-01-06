@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Amor - 20 Meses</title>
+    <style>
+        /* Estilos base para Celular */
+        body {
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: #d63384;
+            margin: 0;
+            padding: 15px; /* Menos margen para pantallas pequeñas */
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 100%; /* Se adapta al ancho del celular */
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        h1 { font-size: 1.8em; margin-bottom: 10px; color: #ff4d6d; }
+        .heart { color: #ff4d6d; font-size: 40px; animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        #contador {
+            font-size: 1em;
+            font-weight: bold;
+            background: #ff4d6d;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        /* Galería adaptativa */
+        .galeria {
+            display: grid;
+            grid-template-columns: 1fr; /* Una columna por defecto en móvil */
+            gap: 15px;
+            margin: 20px 0;
+        }
+        @media (min-width: 480px) {
+            .galeria { grid-template-columns: 1fr 1fr 1fr; }
+        }
+        .item-foto {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .item-foto img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #ffb3c1;
+        }
+        .item-foto span {
+            font-size: 0.85em;
+            margin-top: 8px;
+            font-style: italic;
+            padding: 0 5px;
+        }
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px; /* Botón más grande para tocar fácil con el dedo */
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 10px;
+            width: 100%; /* Botón ancho para móvil */
+            max-width: 300px;
+        }
+        #mensaje-oculto { 
+            margin-top: 20px; 
+            color: #c9184a;
+            font-size: 1.1em;
+            text-align: left; /* Texto largo mejor alineado a la izquierda */
+            white-space: pre-wrap; /* Respeta los saltos de línea */
+        }
+        .video-container {
+            display: none;
+            margin-top: 20px;
+            width: 100%;
+        }
+        video {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="heart">❤️</div>
+    <h1>¡Felices 1 año y 8 meses!</h1>
+    
+    <div id="contador">Calculando nuestra historia...</div>
+
+    <div class="galeria">
+        <div class="item-foto">
+            <img src="foto1.jpg" alt="Foto 1">
+            <span>"Aquí empezó nuestra aventura..."</span>
+        </div>
+        <div class="item-foto">
+            <img src="foto2.jpg" alt="Foto 2">
+            <span>"Tu sonrisa es mi lugar favorito"</span>
+        </div>
+        <div class="item-foto">
+            <img src="foto3.jpg" alt="Foto 3">
+            <span>"Por muchos meses más a tu lado"</span>
+        </div>
+    </div>
+
+    <button id="btnSorpresa" onclick="cambiarContenido()">Haz clic para una sorpresa</button>
+    
+    <div id="mensaje-oculto"></div>
+
+    <div id="video1-container" class="video-container">
+        <p><i>Un pequeño detalle...</i></p>
+        <video id="vid1" controls preload="metadata">
+            <source src="video1.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div id="video2-container" class="video-container">
+        <p><i>Otra cosita más...</i></p>
+        <video id="vid2" controls preload="metadata">
+            <source src="video2.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<script>
+    // CAMBIA LA FECHA AQUÍ: (Año, Mes-1, Día)
+    const fechaInicio = new Date(2024, 4, 6); 
+
+    function actualizarContador() {
+        const ahora = new Date();
+        const diferencia = ahora - fechaInicio;
+        const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+        const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+        const segundos = Math.floor((diferencia / 1000) % 60);
+        document.getElementById('contador').innerHTML = 
+            `Llevamos juntos:<br>${dias} días, ${horas}h, ${minutos}m y ${segundos}s`;
+    }
+    setInterval(actualizarContador, 1000);
+
+    let clicCount = 0;
+    const mensajes = [
+        "Eres lo mejor que me ha pasado. ¡Te amo muchísimo! ❤️",
+        "gachas por todo mi amorchito mio,me haces el hombre mas feliz del universo ❤️",
+        "eres mi mundo entero,mi vida no seria nada sin ti ❤️",
+        "Tengo un video especial para ti...",
+        "Y uno último antes de terminar...",
+        "FELIIIIIIIIIIIIZZZZ 1 AÑO Y 8 MESEEES CORAZON MIOO,AMOR DE MI VIDA❤️siempre y para siempre mi cielito,quiero decirte y agradecerte por todo,quiero que sepas que soy feliz a tu lado,que contigo en verdad conoci lo que es amor,gachas por a diario hacerme feliz,gachas por ser mi novia,mi mujer,mi esposa,esposa con la cual conecto demasiado desde un principio,que durante estos casi 2 años que llevamos juntos hemos superado y arreglado de todo❤️\n\nencerio mi amor gracias,nose que haria sin ti,nose que seria mi vida sin ti,lo unico que te voy a pedir mi amor sera que me esperes,se que ya haz esperado casi dos años,pero ahora que probablemente no te vea en el viaje de tu cumpleaños,quiero seguir juntanto ese dinero para verte y a lo mejor ya no sera en mexico,sera verte en españa,nose como mi amor llegar alla la verdad,pero lo hare,ire por ti,te voy a ver,te voy a dar tus besos y abrazos,voy a ir a darte todo regalo que te mereces mi amor,que tanto eh anhelado darte y por fin,ver esos ojos hermosos que me tienen tan enamorado cuando me miran❤️"
+    ];
+
+    function cambiarContenido() {
+        const displayMensaje = document.getElementById('mensaje-oculto');
+        const v1 = document.getElementById('video1-container');
+        const v2 = document.getElementById('video2-container');
+        const btn = document.getElementById('btnSorpresa');
+
+        if (clicCount < mensajes.length) {
+            displayMensaje.innerHTML = mensajes[clicCount];
+            
+            // Lógica para mostrar videos
+            if (clicCount === 3) { v1.style.display = "block"; }
+            if (clicCount === 4) { v2.style.display = "block"; }
+            if (clicCount === 5) { 
+                btn.style.display = "none"; // Desaparece el botón al llegar al texto final
+                v1.style.display = "none"; // Opcional: ocultar videos para que lea el texto
+                v2.style.display = "none";
+            }
+            
+            clicCount++;
+            window.scrollTo(0, document.body.scrollHeight); // Baja la pantalla solo al nuevo contenido
+        }
+    }
+</script>
+
+</body>
+</html>
